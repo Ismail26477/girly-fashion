@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sapna Agarwal Fashion Boutique - Feminine Design System */
+
+@layer base {
+  :root {
+    /* Primary Colors - Blush Pink & Peach */
+    --background: 30 50% 98%;
+    --foreground: 340 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 340 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 20% 20%;
+
+    /* Blush Pink Primary */
+    --primary: 350 100% 88%;
+    --primary-foreground: 340 30% 25%;
+
+    /* Peach Secondary */
+    --secondary: 30 100% 90%;
+    --secondary-foreground: 30 40% 25%;
+
+    /* Soft Muted */
+    --muted: 30 30% 96%;
+    --muted-foreground: 340 10% 45%;
+
+    /* Lavender Accent */
+    --accent: 270 60% 94%;
+    --accent-foreground: 270 30% 30%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 30% 90%;
+    --input: 30 30% 90%;
+    --ring: 350 100% 85%;
+
+    --radius: 1rem;
+
+    /* Custom Palette */
+    --blush: 350 100% 88%;
+    --peach: 30 100% 87%;
+    --lavender: 270 60% 94%;
+    --beige: 40 30% 96%;
+    --cream: 40 50% 97%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(350 100% 88%), hsl(30 100% 87%));
+    --gradient-soft: linear-gradient(180deg, hsl(40 50% 97%), hsl(30 30% 96%));
+    --gradient-hero: linear-gradient(135deg, hsl(350 100% 92% / 0.8), hsl(30 100% 90% / 0.8));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(350 100% 88% / 0.3);
+    --shadow-card: 0 8px 30px -10px hsl(350 50% 70% / 0.2);
+    --shadow-hover: 0 12px 40px -12px hsl(350 100% 75% / 0.4);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 340 20% 8%;
+    --foreground: 30 50% 95%;
+
+    --card: 340 20% 10%;
+    --card-foreground: 30 50% 95%;
+
+    --popover: 340 20% 10%;
+    --popover-foreground: 30 50% 95%;
+
+    --primary: 350 80% 75%;
+    --primary-foreground: 340 20% 10%;
+
+    --secondary: 30 60% 30%;
+    --secondary-foreground: 30 100% 90%;
+
+    --muted: 340 20% 15%;
+    --muted-foreground: 30 30% 65%;
+
+    --accent: 270 40% 25%;
+    --accent-foreground: 270 60% 90%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 20% 18%;
+    --input: 340 20% 18%;
+    --ring: 350 80% 70%;
+
+    --blush: 350 80% 75%;
+    --peach: 30 80% 70%;
+    --lavender: 270 50% 70%;
+    --beige: 40 20% 20%;
+    --cream: 40 20% 15%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-soft {
+    background: var(--gradient-soft);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Parallax Effect */
+  .parallax {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* Product Card Hover */
+  .product-card {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .product-card:hover {
+    @apply shadow-hover -translate-y-2;
+  }
+
+  .product-card:hover .product-image {
+    @apply scale-110;
+  }
+
+  /* Smooth Section Fade */
+  .section-fade {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+
+  .section-fade.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* Floating Animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pulse Glow */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(350 100% 88% / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(350 100% 88% / 0.6);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Shimmer Effect */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(350 100% 88% / 0) 0%,
+      hsl(350 100% 88% / 0.3) 50%,
+      hsl(350 100% 88% / 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* WhatsApp Button */
+  .whatsapp-float {
+    @apply fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300;
+    background: #25D366;
+  }
+
+  .whatsapp-float:hover {
+    @apply scale-110;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+  }
+}
+
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Backdrop Blur */
+  .glass {
+    @apply backdrop-blur-md bg-white/70;
+  }
+
+  /* Image Overlay */
+  .overlay-gradient {
+    @apply absolute inset-0;
+    background: linear-gradient(to top, hsl(340 20% 10% / 0.6), transparent);
+  }
+}
